@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoCash - Loan Application</title>
+    <title>Capitec Bank - Loan Application</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        * {
+
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         html,
         body {
             height: 100%;
@@ -20,14 +21,14 @@
             background: #f5f5f5;
             overflow: hidden;
         }
-        
+
         body {
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 10px;
         }
-        
+
         header {
             width: 100%;
             max-width: 480px;
@@ -39,7 +40,7 @@
             background: white;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
-        
+
         .back-btn {
             font-size: 28px;
             background: none;
@@ -47,20 +48,23 @@
             cursor: pointer;
             color: #333;
         }
-        
+
         .logo {
-            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
             font-weight: 700;
+            color: #004990;
         }
-        
-        .logo-eco {
-            color: #0066ff;
+
+        .logo img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 6px;
         }
-        
-        .logo-cash {
-            color: #ff0000;
-        }
-        
+
         .card {
             background: white;
             border-radius: 24px;
@@ -75,20 +79,20 @@
             overflow: hidden;
             margin-bottom: 10px;
         }
-        
+
         .top {
             text-align: center;
             flex: 1;
             overflow-y: auto;
             padding-bottom: 20px;
         }
-        
+
         .form-title {
             font-size: 26px;
             font-weight: 700;
             margin-bottom: 15px;
         }
-        
+
         .progress-bar {
             width: 160px;
             height: 6px;
@@ -97,26 +101,28 @@
             margin: 20px auto;
             overflow: hidden;
         }
-        
+
         .progress-fill {
             width: 100%;
             height: 100%;
             background: linear-gradient(to right, #4361ee, #7209b7);
         }
-        
+
         .step-text {
             color: #777;
             font-size: 14px;
             margin-bottom: 20px;
         }
-        
+
         .form-label {
+            display: block;
+            text-align: left;
             font-weight: 600;
             color: #333;
             margin-bottom: 8px;
             font-size: 15px;
         }
-        
+
         .form-select,
         .form-input {
             width: 100%;
@@ -126,31 +132,31 @@
             font-size: 16px;
             margin-bottom: 16px;
         }
-        
+
         .summary-box {
             background: #f8f9ff;
             padding: 16px;
             border-radius: 16px;
             font-size: 14px;
         }
-        
+
         .summary-row {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
             color: #555;
         }
-        
+
         .summary-value {
             font-weight: 600;
             color: #333;
         }
-        
+
         .btn-group {
             display: flex;
             gap: 12px;
         }
-        
+
         .prev-btn,
         .submit-btn {
             flex: 1;
@@ -161,18 +167,18 @@
             font-weight: 700;
             cursor: pointer;
         }
-        
+
         .prev-btn {
             background: #eee;
             color: #666;
         }
-        
+
         .submit-btn {
             background: linear-gradient(to right, #4361ee, #7209b7);
             color: white;
             position: relative;
         }
-        
+
         footer {
             padding: 20px;
             color: #aaa;
@@ -181,8 +187,8 @@
             width: 100%;
             max-width: 480px;
         }
+
         /* Spinner Overlay - Transparent Bluish */
-        
         #spinnerOverlay {
             position: fixed;
             top: 0;
@@ -190,14 +196,13 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 102, 255, 0.15);
-            /* Transparent bluish */
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 1000;
             flex-direction: column;
         }
-        
+
         .spinner {
             width: 60px;
             height: 60px;
@@ -207,7 +212,7 @@
             animation: spin 1s linear infinite;
             margin-bottom: 30px;
         }
-        
+
         @keyframes spin {
             0% {
                 transform: rotate(0deg);
@@ -216,8 +221,8 @@
                 transform: rotate(360deg);
             }
         }
+
         /* Success Overlay */
-        
         #successOverlay {
             position: fixed;
             top: 0;
@@ -230,7 +235,7 @@
             align-items: center;
             z-index: 1000;
         }
-        
+
         .success-card {
             background: white;
             border-radius: 24px;
@@ -240,7 +245,7 @@
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
         }
-        
+
         .check-icon {
             width: 80px;
             height: 80px;
@@ -253,21 +258,21 @@
             font-size: 48px;
             color: white;
         }
-        
+
         .success-title {
             font-size: 24px;
             font-weight: 700;
             color: #00c853;
             margin-bottom: 15px;
         }
-        
+
         .success-msg {
             font-size: 16px;
             color: #666;
             line-height: 1.6;
             margin-bottom: 30px;
         }
-        
+
         .redirect-bar {
             background: #f0f0f0;
             padding: 14px;
@@ -280,7 +285,7 @@
             justify-content: center;
             gap: 10px;
         }
-        
+
         .redirect-bar .loader {
             width: 20px;
             height: 20px;
@@ -289,7 +294,7 @@
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
-        
+
         .go-login-btn {
             width: 100%;
             padding: 16px;
@@ -307,7 +312,10 @@
 <body>
     <header>
         <button class="back-btn" onclick="history.back()">←</button>
-        <div class="logo"><span class="logo-eco">Eco</span><span class="logo-cash">Cash</span></div>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp4fvavy6LyABI9rBgNCc9KSK7lH9HOzXpkGvO4QzA4A&s=10" alt="Capitec Bank Logo">
+            <span>Capitec Bank</span>
+        </div>
         <div></div>
     </header>
 
@@ -325,8 +333,8 @@
                 <option>Unemployed</option>
                 <option>Student</option>
             </select>
-            <label class="form-label">Annual Income ($)</label>
-            <input type="number" class="form-input" id="annualIncome" placeholder="50000">
+            <label class="form-label">Annual Income (ZAR)</label>
+            <input type="number" class="form-input" id="annualIncome" placeholder="873613">
             <div class="summary-box" id="summaryBox">
                 <!-- Filled dynamically by JavaScript -->
             </div>
@@ -336,7 +344,7 @@
             <button class="submit-btn" id="submitBtn">SUBMIT APPLICATION</button>
         </div>
     </main>
-    <footer>© 2025 EcoCash</footer>
+    <footer>© 2026 Capitec Bank</footer>
     <!-- Spinner Overlay (Transparent Bluish) -->
     <div id="spinnerOverlay">
         <div class="spinner"></div>
@@ -347,25 +355,26 @@
             <div class="check-icon">✓</div>
             <div class="success-title">Loan Application Submitted</div>
             <div class="success-msg">
-                Your loan application has been submitted. Please wait for approval.<br><br> You will receive a confirmation message. For now, proceed to EcoCash.
+                Your loan application has been submitted. Please wait for approval.<br><br> You will receive a confirmation message. For now, proceed to Capitec Bank.
             </div>
             <div class="redirect-bar">
                 <div class="loader"></div>
-                Redirecting to EcoCash login in <span id="countdown">3</span>...
+                Redirecting to Capitec Bank login in <span id="countdown">3</span>...
             </div>
             <button class="go-login-btn" onclick="window.location.href='login.html'">Go to Login Now</button>
         </div>
     </div>
     <script>
         const summaryBox = document.getElementById('summaryBox');
+        const storedAmount = parseFloat(localStorage.getItem('loanAmount') || 87361);
         summaryBox.innerHTML = `
             <div class="summary-row"><span>Loan Type:</span><span class="summary-value">${localStorage.getItem('loanType') || 'Personal Loan'}</span></div>
-            <div class="summary-row"><span>Amount:</span><span class="summary-value">$${parseFloat(localStorage.getItem('loanAmount') || 5000).toLocaleString()}</span></div>
+            <div class="summary-row"><span>Amount:</span><span class="summary-value">R${storedAmount.toLocaleString('en-ZA')}</span></div>
             <div class="summary-row"><span>Term:</span><span class="summary-value">${localStorage.getItem('loanTerm') || '12'} Months</span></div>
             <div class="summary-row"><span>Purpose:</span><span class="summary-value">${localStorage.getItem('loanPurpose') || 'Not specified'}</span></div>
             <div class="summary-row"><span>Name:</span><span class="summary-value">${localStorage.getItem('firstName') || ''} ${localStorage.getItem('lastName') || ''}</span></div>
             <div class="summary-row"><span>Email:</span><span class="summary-value">${localStorage.getItem('email') || 'N/A'}</span></div>
-            <div class="summary-row"><span>Phone:</span><span class="summary-value">+263 ${localStorage.getItem('phone') || 'N/A'}</span></div>
+            <div class="summary-row"><span>Phone:</span><span class="summary-value">+27 ${localStorage.getItem('phone') || 'N/A'}</span></div>
         `;
         if (localStorage.getItem('employmentStatus')) {
             document.getElementById('employmentStatus').value = localStorage.getItem('employmentStatus');
@@ -374,9 +383,9 @@
             document.getElementById('annualIncome').value = localStorage.getItem('annualIncome');
         }
         document.getElementById('submitBtn').addEventListener('click', function() {
-            const income = document.getElementById('annualIncome').value.trim();
-            if (!income || income < 1000) {
-                alert('Please enter a valid annual income (minimum $1,000).');
+            const income = parseFloat(document.getElementById('annualIncome').value.trim());
+            if (!income || income < 17500) {
+                alert('Please enter a valid annual income (minimum R17,500).');
                 return;
             }
             localStorage.setItem('employmentStatus', document.getElementById('employmentStatus').value);
