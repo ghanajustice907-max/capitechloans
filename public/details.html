@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoCash - Loan Application</title>
+    <title>Capitec Bank - Loan Application</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        * {
+
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         html,
         body {
             height: 100%;
@@ -20,14 +21,14 @@
             background: #f5f5f5;
             overflow: hidden;
         }
-        
+
         body {
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 10px;
         }
-        
+
         header {
             width: 100%;
             max-width: 480px;
@@ -39,7 +40,7 @@
             background: white;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
-        
+
         .back-btn {
             font-size: 28px;
             background: none;
@@ -47,20 +48,23 @@
             cursor: pointer;
             color: #333;
         }
-        
+
         .logo {
-            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
             font-weight: 700;
+            color: #004990;
         }
-        
-        .logo-eco {
-            color: #0066ff;
+
+        .logo img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 6px;
         }
-        
-        .logo-cash {
-            color: #ff0000;
-        }
-        
+
         .card {
             background: white;
             border-radius: 24px;
@@ -74,14 +78,14 @@
             flex: 1;
             margin-bottom: 10px;
         }
-        
+
         .form-title {
             font-size: 28px;
             font-weight: 700;
             text-align: center;
             margin-bottom: 20px;
         }
-        
+
         .progress-bar {
             width: 180px;
             height: 6px;
@@ -90,30 +94,30 @@
             margin: 30px auto;
             overflow: hidden;
         }
-        
+
         .progress-fill {
             width: 66%;
             height: 100%;
             background: linear-gradient(to right, #4361ee, #7209b7);
         }
-        
+
         .step-text {
             text-align: center;
             color: #777;
             font-size: 15px;
             margin-bottom: 30px;
         }
-        
+
         .name-group {
             display: flex;
             gap: 15px;
             margin-bottom: 24px;
         }
-        
+
         .name-group>div {
             flex: 1;
         }
-        
+
         .form-label {
             display: block;
             font-weight: 600;
@@ -121,7 +125,7 @@
             margin-bottom: 8px;
             font-size: 15px;
         }
-        
+
         .form-input {
             width: 100%;
             padding: 16px;
@@ -130,16 +134,16 @@
             font-size: 16px;
             transition: border 0.3s;
         }
-        
+
         .form-input:focus {
             border-color: #4361ee;
             outline: none;
         }
-        
+
         .invalid {
             border-color: #e74c3c !important;
         }
-        
+
         .phone-group {
             display: flex;
             align-items: center;
@@ -149,17 +153,21 @@
             margin-bottom: 10px;
             transition: border 0.3s;
         }
-        
+
+        .phone-group:focus-within {
+            border-color: #4361ee;
+        }
+
         .phone-group.invalid {
             border-color: #e74c3c !important;
         }
-        
+
         .phone-prefix {
             color: #666;
             font-size: 16px;
             margin-right: 10px;
         }
-        
+
         .phone-input {
             flex: 1;
             border: none;
@@ -167,17 +175,13 @@
             padding: 16px 0;
             font-size: 16px;
         }
-        
-        .phone-input:focus~.phone-group {
-            border-color: #4361ee;
-        }
-        
+
         .btn-group {
             display: flex;
             gap: 15px;
             margin-top: 40px;
         }
-        
+
         .prev-btn,
         .next-btn {
             flex: 1;
@@ -188,17 +192,17 @@
             font-weight: 700;
             cursor: pointer;
         }
-        
+
         .prev-btn {
             background: #eee;
             color: #666;
         }
-        
+
         .next-btn {
             background: linear-gradient(to right, #4361ee, #7209b7);
             color: white;
         }
-        
+
         footer {
             padding: 20px;
             color: #aaa;
@@ -213,7 +217,10 @@
 <body>
     <header>
         <button class="back-btn" onclick="history.back()">←</button>
-        <div class="logo"><span class="logo-eco">Eco</span><span class="logo-cash">Cash</span></div>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp4fvavy6LyABI9rBgNCc9KSK7lH9HOzXpkGvO4QzA4A&s=10" alt="Capitec Bank Logo">
+            <span>Capitec Bank</span>
+        </div>
         <div></div>
     </header>
 
@@ -227,23 +234,23 @@
         <div class="name-group">
             <div>
                 <label class="form-label">First Name</label>
-                <input type="text" class="form-input" id="firstName" placeholder="John">
+                <input type="text" class="form-input" id="firstName" placeholder="Thabo">
             </div>
             <div>
                 <label class="form-label">Last Name</label>
-                <input type="text" class="form-input" id="lastName" placeholder="Doe">
+                <input type="text" class="form-input" id="lastName" placeholder="Mokoena">
             </div>
         </div>
 
         <label class="form-label">Email Address</label>
-        <input type="email" class="form-input" id="email" placeholder="john.doe@example.com" style="margin-bottom:24px;">
+        <input type="email" class="form-input" id="email" placeholder="thabo.mokoena@example.co.za" style="margin-bottom:24px;">
 
         <label class="form-label">Phone Number</label>
         <div class="phone-group" id="phoneGroup">
-            <span class="phone-prefix">+263</span>
-            <input type="tel" class="phone-input" id="phone" placeholder="771234567">
+            <span class="phone-prefix">+27</span>
+            <input type="tel" class="phone-input" id="phone" placeholder="821234567" maxlength="9">
         </div>
-        <small style="color:#999; display:block; margin-bottom:30px;">Enter 9 digits (e.g. 771234567)</small>
+        <small style="color:#999; display:block; margin-bottom:30px;">Enter 9 digits without the leading 0 (e.g. 821234567)</small>
 
         <div class="btn-group">
             <button class="prev-btn" onclick="history.back()">PREVIOUS</button>
@@ -251,7 +258,7 @@
         </div>
     </main>
 
-    <footer>© 2025 EcoCash</footer>
+    <footer>© 2026 Capitec Bank</footer>
 
     <script>
         // Pre-fill if user goes back
