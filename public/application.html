@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoCash - Loan Application</title>
+    <title>Capitec Bank - Loan Application</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        * {
+
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         html,
         body {
             height: 100%;
@@ -20,14 +21,14 @@
             background: #f5f5f5;
             overflow: hidden;
         }
-        
+
         body {
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 10px;
         }
-        
+
         header {
             width: 100%;
             max-width: 480px;
@@ -39,7 +40,7 @@
             background: white;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
-        
+
         .back-btn {
             font-size: 28px;
             background: none;
@@ -47,20 +48,23 @@
             cursor: pointer;
             color: #333;
         }
-        
+
         .logo {
-            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
             font-weight: 700;
+            color: #004990;
         }
-        
-        .logo-eco {
-            color: #0066ff;
+
+        .logo img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 6px;
         }
-        
-        .logo-cash {
-            color: #ff0000;
-        }
-        
+
         .card {
             background: white;
             border-radius: 24px;
@@ -72,14 +76,14 @@
             flex-direction: column;
             overflow-y: auto;
         }
-        
+
         .form-title {
             font-size: 28px;
             font-weight: 700;
             text-align: center;
             margin-bottom: 20px;
         }
-        
+
         .progress-bar {
             width: 180px;
             height: 6px;
@@ -88,20 +92,20 @@
             margin: 30px auto;
             overflow: hidden;
         }
-        
+
         .progress-fill {
             width: 33.33%;
             height: 100%;
             background: linear-gradient(to right, #4361ee, #7209b7);
         }
-        
+
         .step-text {
             text-align: center;
             color: #777;
             font-size: 15px;
             margin-bottom: 30px;
         }
-        
+
         .form-label {
             display: block;
             font-weight: 600;
@@ -109,7 +113,7 @@
             margin-bottom: 8px;
             font-size: 15px;
         }
-        
+
         .form-select,
         .form-input,
         .form-textarea {
@@ -121,18 +125,18 @@
             margin-bottom: 24px;
             transition: border 0.3s;
         }
-        
+
         .form-select:focus,
         .form-input:focus,
         .form-textarea:focus {
             border-color: #4361ee;
             outline: none;
         }
-        
+
         .invalid {
             border-color: #e74c3c !important;
         }
-        
+
         .next-btn {
             width: 100%;
             padding: 18px;
@@ -145,7 +149,7 @@
             cursor: pointer;
             margin-top: auto;
         }
-        
+
         footer {
             padding: 20px;
             color: #aaa;
@@ -159,7 +163,10 @@
 <body>
     <header>
         <button class="back-btn" onclick="history.back()">←</button>
-        <div class="logo"><span class="logo-eco">Eco</span><span class="logo-cash">Cash</span></div>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp4fvavy6LyABI9rBgNCc9KSK7lH9HOzXpkGvO4QzA4A&s=10" alt="Capitec Bank Logo">
+            <span>Capitec Bank</span>
+        </div>
         <div></div>
     </header>
     <main class="card">
@@ -178,8 +185,8 @@
             <option>Education Loan</option>
         </select>
 
-        <label class="form-label">Loan Amount ($)</label>
-        <input type="number" class="form-input" id="loanAmount" placeholder="5000" min="100" max="5000">
+        <label class="form-label">Loan Amount (ZAR)</label>
+        <input type="number" class="form-input" id="loanAmount" placeholder="87361" min="1750" max="87361">
 
         <label class="form-label">Loan Term</label>
         <select class="form-select" id="loanTerm">
@@ -197,7 +204,7 @@
 
         <button class="next-btn" id="nextBtn">NEXT STEP</button>
     </main>
-    <footer>© 2025 EcoCash</footer>
+    <footer>© 2026 Capitec Bank</footer>
 
     <script>
         // Pre-fill
@@ -205,13 +212,13 @@
         if (localStorage.getItem('loanTerm')) document.getElementById('loanTerm').value = localStorage.getItem('loanTerm') + ' Months';
 
         document.getElementById('nextBtn').addEventListener('click', function() {
-            const amount = document.getElementById('loanAmount').value.trim();
+            const amount = parseFloat(document.getElementById('loanAmount').value.trim());
             const purpose = document.getElementById('loanPurpose').value.trim();
 
             let valid = true;
             document.querySelectorAll('.form-input, .form-textarea').forEach(el => el.classList.remove('invalid'));
 
-            if (!amount || amount < 100) {
+            if (!amount || amount < 1750 || amount > 87361) {
                 document.getElementById('loanAmount').classList.add('invalid');
                 valid = false;
             }
@@ -221,7 +228,7 @@
             }
 
             if (!valid) {
-                alert('Please fill in all required fields.');
+                alert('Please enter a valid loan amount between R1,750 and R87,361 and fill in all required fields.');
                 return;
             }
 
