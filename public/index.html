@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoCash</title>
+    <title>Capitec Bank</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        * {
+
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         html,
         body {
             min-height: 100vh;
@@ -21,14 +22,14 @@
             overflow-x: hidden;
             overflow-y: auto;
         }
-        
+
         body {
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: clamp(10px, 2vw, 20px);
         }
-        
+
         header {
             width: 100%;
             max-width: 480px;
@@ -38,7 +39,7 @@
             align-items: center;
             margin-bottom: clamp(5px, 2vw, 10px);
         }
-        
+
         .menu-btn {
             font-size: clamp(24px, 6vw, 28px);
             background: none;
@@ -46,20 +47,23 @@
             cursor: pointer;
             color: #333;
         }
-        
+
         .logo {
-            font-size: clamp(24px, 6vw, 28px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(22px, 5.5vw, 26px);
             font-weight: 700;
+            color: #004990;
         }
-        
-        .logo-eco {
-            color: #0066ff;
+
+        .logo img {
+            height: clamp(28px, 7vw, 34px);
+            width: auto;
+            object-fit: contain;
+            border-radius: 6px;
         }
-        
-        .logo-cash {
-            color: #ff0000;
-        }
-        
+
         .card {
             background: white;
             border-radius: clamp(16px, 5vw, 24px);
@@ -72,7 +76,7 @@
             flex-direction: column;
             justify-content: space-between;
         }
-        
+
         @media (min-width: 769px) {
             body {
                 padding: clamp(15px, 3vw, 20px);
@@ -82,20 +86,20 @@
                 padding: clamp(30px, 5vw, 40px) clamp(25px, 4vw, 30px);
             }
         }
-        
+
         .title {
             font-size: clamp(22px, 5vw, 26px);
             font-weight: 700;
             color: #333;
             margin-bottom: clamp(4px, 1.5vw, 6px);
         }
-        
+
         .subtitle {
             font-size: clamp(13px, 3.5vw, 15px);
             color: #777;
             margin-bottom: clamp(18px, 5vw, 24px);
         }
-        
+
         .calc-section {
             background: #f8f9ff;
             border-radius: clamp(15px, 4vw, 20px);
@@ -103,7 +107,7 @@
             margin-bottom: clamp(18px, 5vw, 24px);
             text-align: left;
         }
-        
+
         .calc-title {
             font-size: clamp(16px, 4vw, 19px);
             font-weight: 600;
@@ -111,11 +115,11 @@
             margin-bottom: clamp(18px, 5vw, 24px);
             color: #333;
         }
-        
+
         .input-group {
             margin-bottom: clamp(24px, 7vw, 32px);
         }
-        
+
         .input-header {
             display: flex;
             justify-content: space-between;
@@ -123,16 +127,16 @@
             font-weight: 600;
             font-size: clamp(13px, 3.5vw, 15px);
         }
-        
+
         .input-label {
             color: #333;
         }
-        
+
         .input-value {
             color: #4361ee;
             font-weight: 700;
         }
-        
+
         .slider {
             -webkit-appearance: none;
             width: 100%;
@@ -141,7 +145,7 @@
             background: #e0e0e0;
             outline: none;
         }
-        
+
         .slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             width: clamp(24px, 6vw, 28px);
@@ -150,7 +154,7 @@
             background: #4361ee;
             cursor: pointer;
         }
-        
+
         .range-labels {
             display: flex;
             justify-content: space-between;
@@ -158,27 +162,27 @@
             font-size: clamp(12px, 3vw, 14px);
             margin-top: clamp(6px, 2vw, 8px);
         }
-        
+
         .payment-box {
             background: #f0f4ff;
             padding: clamp(14px, 4vw, 18px);
             border-radius: clamp(12px, 4vw, 16px);
             text-align: center;
         }
-        
+
         .payment-label {
             display: block;
             color: #666;
             margin-bottom: clamp(6px, 2vw, 8px);
             font-size: clamp(12px, 3vw, 14px);
         }
-        
+
         .payment-amount {
             font-size: clamp(26px, 7vw, 30px);
             font-weight: 700;
             color: #4361ee;
         }
-        
+
         .apply-btn {
             width: 100%;
             padding: clamp(12px, 4vw, 16px);
@@ -191,26 +195,26 @@
             cursor: pointer;
             margin-bottom: clamp(18px, 5vw, 24px);
         }
-        
+
         .features {
             display: flex;
             justify-content: space-around;
             flex-wrap: wrap;
             gap: clamp(10px, 3vw, 20px);
         }
-        
+
         .feature {
             text-align: center;
             color: #777;
             font-size: clamp(11px, 3vw, 13px);
             flex: 1 0 100px;
         }
-        
+
         .feature-icon {
             font-size: clamp(32px, 8vw, 36px);
             margin-bottom: clamp(6px, 2vw, 8px);
         }
-        
+
         footer {
             padding: clamp(10px, 3vw, 15px);
             color: #aaa;
@@ -224,7 +228,10 @@
 <body>
     <header>
         <button class="menu-btn">☰</button>
-        <div class="logo"><span class="logo-eco">Eco</span><span class="logo-cash">Cash</span></div>
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp4fvavy6LyABI9rBgNCc9KSK7lH9HOzXpkGvO4QzA4A&s=10" alt="Capitec Bank Logo">
+            <span>Capitec Bank</span>
+        </div>
         <div></div>
     </header>
     <main class="card">
@@ -236,10 +243,10 @@
                 <div class="input-group">
                     <div class="input-header">
                         <span class="input-label">Loan Amount</span>
-                        <span class="input-value" id="amountValue">$5,000</span>
+                        <span class="input-value" id="amountValue">R87,361</span>
                     </div>
-                    <input type="range" class="slider" min="100" max="5000" value="5000" id="amountSlider">
-                    <div class="range-labels"><span>$100</span><span>$5,000</span></div>
+                    <input type="range" class="slider" min="1750" max="87361" step="10" value="87361" id="amountSlider">
+                    <div class="range-labels"><span>R1,750</span><span>R87,361</span></div>
                 </div>
                 <div class="input-group">
                     <div class="input-header">
@@ -251,21 +258,24 @@
                 </div>
                 <div class="payment-box">
                     <span class="payment-label">Monthly Payment</span>
-                    <span class="payment-amount" id="paymentAmount">$450.00</span>
+                    <span class="payment-amount" id="paymentAmount">R7,597.45</span>
                 </div>
             </div>
             <button class="apply-btn" id="applyBtn">APPLY NOW</button>
         </div>
         <div class="features">
             <div class="feature">
-                <div class="feature-icon">⚡</div>Fast Approval<br>Within 24 hours</div>
+                <div class="feature-icon">⚡</div>Fast Approval<br>Within 24 hours
+            </div>
             <div class="feature">
-                <div class="feature-icon">💰</div>Low Rates<br>From 8%</div>
+                <div class="feature-icon">💰</div>Low Rates<br>From 8%
+            </div>
             <div class="feature">
-                <div class="feature-icon">🔒</div>Secure<br>Bank-level</div>
+                <div class="feature-icon">🔒</div>Secure<br>Bank-level
+            </div>
         </div>
     </main>
-    <footer>© 2025 EcoCash</footer>
+    <footer>© 2026 Capitec Bank</footer>
     <script>
         const amountSlider = document.getElementById('amountSlider');
         const termSlider = document.getElementById('termSlider');
@@ -273,19 +283,26 @@
         const termValue = document.getElementById('termValue');
         const paymentAmount = document.getElementById('paymentAmount');
 
+        function formatZAR(num, decimals = 0) {
+            return 'R' + num.toLocaleString('en-ZA', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
         function updateCalculator() {
             const amount = parseFloat(amountSlider.value);
             const months = parseFloat(termSlider.value);
-            amountValue.textContent = '$' + amount.toLocaleString();
+            amountValue.textContent = formatZAR(amount, 0);
             termValue.textContent = months + (months === 1 ? ' month' : ' months');
             const annualRate = 0.08;
             const monthlyRate = annualRate / 12;
             if (months === 0) {
-                paymentAmount.textContent = '$' + amount.toFixed(2);
+                paymentAmount.textContent = formatZAR(amount, 2);
             } else {
                 const power = Math.pow(1 + monthlyRate, months);
                 const monthlyPayment = amount * (monthlyRate * power) / (power - 1);
-                paymentAmount.textContent = '$' + monthlyPayment.toFixed(2);
+                paymentAmount.textContent = formatZAR(monthlyPayment, 2);
             }
         }
         updateCalculator();
